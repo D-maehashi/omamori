@@ -1,0 +1,52 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>お守りを贈る</title><meta name="apple-mobile-web-app-title" content="お守り"><link rel="apple-touch-icon" href="icon-red.png"><link rel="icon" type="image/png" sizes="512x512" href="icon-red.png">
+<style>body{margin:0}
+/* 夜の境内。中央にお守り一つ、その下に手紙と送り主の欄 */
+:root{--bg:#16213d;--fg:#f6efe0;--sub:#b9bfd3;--gold:#e8c56a;--red:#b8323a;--paper:#fbf6ea;--ink:#2a211c;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:"Zen Kaku Gothic New",sans-serif;font-size:17px;line-height:1.8}
+main{max-width:420px;margin:0 auto;padding-block:24px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));text-align:center}
+h1{font:600 20px "Shippori Mincho",serif;letter-spacing:.2em;margin:0}
+#charm{background:none;border:0;padding:0;cursor:pointer;width:220px;margin:16px auto 4px;display:block;transform-origin:50% 0;animation:sway 4s ease-in-out infinite}
+#charm.open{animation:none}
+#charm svg{width:100%;display:block;overflow:visible}
+#charm.open svg{filter:drop-shadow(0 0 18px var(--gold))}
+@keyframes sway{50%{transform:rotate(3deg)}0%,100%{transform:rotate(-3deg)}}
+#hint{color:var(--sub);margin:0}
+#letter{background:var(--paper);color:var(--ink);border-radius:4px;padding:20px;margin-top:16px;font:600 18px/2 "Shippori Mincho",serif;white-space:pre-wrap;overflow-wrap:anywhere;animation:rise .9s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+details{margin-top:32px;border-top:1px solid #ffffff30;padding-top:12px;text-align:left}
+summary{cursor:pointer;color:var(--gold);font-weight:700}
+label{display:block;margin-top:12px;font-size:14px;color:var(--sub)}
+textarea,input[type=text],select{box-sizing:border-box;width:100%;font:inherit;padding:8px 10px;border-radius:6px;border:1px solid #ffffff40;background:#0f172e;color:var(--fg)}
+#replay{margin-top:16px;background:var(--red);border:0;font-weight:700;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#charm,#letter{animation:none}}
+
+*[hidden]{display:none!important}
+.btn{box-sizing:border-box;display:block;width:100%;margin-top:12px;padding:12px;border:0;border-radius:8px;background:#b8323a;color:#fff;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.btn.sub{background:none;border:1px solid #ffffff60}
+.guide{text-align:left;background:#0f172e;border-radius:8px;padding:12px 16px;margin-top:16px}
+.guide ol{padding-left:1.4em;margin:4px 0}
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.icons label{margin:0;text-align:center;color:var(--fg)}
+.icons img{width:100%;border-radius:22%;display:block}
+.icons input:checked+img{outline:3px solid var(--gold);outline-offset:2px}
+.icons input{position:absolute;opacity:0}
+.icons input:focus-visible+img{outline:3px solid #fff}
+</style></head><body><main style="text-align:left"><h1 style="text-align:center">就職祈願のお守りを贈る</h1>
+<label>アイコンの色</label><div class="icons"><label><input type="radio" name="c" value="red" checked><img src="icon-red.png" alt="">赤</label><label><input type="radio" name="c" value="navy"><img src="icon-navy.png" alt="">紺</label><label><input type="radio" name="c" value="white"><img src="icon-white.png" alt="">白</label><label><input type="radio" name="c" value="pink"><img src="icon-pink.png" alt="">桜</label></div>
+<label for="m">祈願のメッセージ</label><textarea id="m" rows="4" maxlength="120">あなたの頑張りは、きっと伝わる。
+いいご縁がありますように。</textarea>
+<label for="f">あなたの名前</label><input type="text" id="f" maxlength="12">
+<label for="e">開いたときの演出</label><select id="e"><option value="sakura">桜吹雪</option><option value="gold">金の光</option><option value="fireworks">花火</option></select>
+<button class="btn" id="line">LINEで贈る</button><button class="btn sub" id="copy">リンクをコピー</button><button class="btn sub" id="try">自分で受け取ってみる</button>
+<p id="out" style="word-break:break-all;font-size:13px" aria-live="polite"></p></main>
+<script>
+const $=id=>document.getElementById(id);
+function link(){const u=new URL(document.querySelector('[name=c]:checked').value+'.html',location.href);u.search='openExternalBrowser=1';
+u.hash=new URLSearchParams({m:$('m').value,f:$('f').value.trim(),e:$('e').value});return u.href}
+$('line').onclick=()=>location.href='https://line.me/R/share?text='+encodeURIComponent('お守りを贈ります\n'+link());
+$('copy').onclick=()=>{const l=link();navigator.clipboard.writeText(l).then(()=>$('out').textContent='コピーしました',()=>$('out').textContent=l)};
+$('try').onclick=()=>location.href=link();
+</script></body></html>
